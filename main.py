@@ -20,6 +20,8 @@ def main() -> None:
     text = REVIEW.strip()
     assert 1 <= len(text) <= 240, "review must be 1-240 characters"
     assert text.count(".") == 1, "review must be exactly one sentence"
+    assert text.endswith("."), "review must end with a full stop"
+    assert "\n" not in text, "review must be a single line"
     assert text.strip() == text, "review must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
